@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<title>Reino dos Cantos — PS2 Edition 0.1</title>
+<title>Reino dos Cantos — PS2 Edition 0.2</title>
 <meta name="claude:search" content="Protótipo de jogo 3D low-poly em mundo aberto rural. Você anda por um povoado, mata e pasto, encontra aves virtuais, duela cantando, compra itens e anda de bicicleta ou moto. Visual colorido de desenho animado.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -29,7 +29,7 @@ canvas{display:block}
 <div class="hud"><canvas id="mm" width="84" height="84"></canvas>
 <div class="pill" style="flex:1"><span id="coins"></span> · <span id="lvl"></span><div id="xpb"><div id="xpf"></div></div></div>
 <div><button class="bt" id="bInv">🎒</button><button class="bt" id="bVeh">🚶</button><button class="bt" id="bQ">⚙️</button></div></div>
-<div style="position:fixed;bottom:8px;left:50%;transform:translateX(-50%);font-size:11px;color:white;text-shadow:0 1px 3px black;pointer-events:none">REINO DOS CANTOS · PS2 0.1</div><div id="msg"></div><div id="duel"><div id="bar"><div id="fill"></div></div></div>
+<div style="position:fixed;bottom:8px;left:50%;transform:translateX(-50%);font-size:11px;color:white;text-shadow:0 1px 3px black;pointer-events:none">REINO DOS CANTOS · PS2 0.2</div><div id="msg"></div><div id="duel"><div id="bar"><div id="fill"></div></div></div>
 <div id="joy"><div id="knob"></div></div>
 <button id="act"></button><button id="skip">Pular ⏭</button><button id="sing">🎵 Cantar!</button>
 <div id="panel"></div>
@@ -76,26 +76,36 @@ const arena=new V(-30,0,0);C(8,8.5,.4,0xd7ccc8,arena.x,.2,0,24);C(7,7,.1,0xa1887
 for(let i=0;i<10;i++){const a=i/10*6.28;B(1,2,1,0x6d4c41,arena.x+Math.cos(a)*9,1,Math.sin(a)*9,scene)}
 const HOME=new V(-16,0,-8),SHOP=new V(14,0,-10),FOR=30;
 // PERSONAGEM
-const skin=0xb5703f;
-function ell(x,y,z,rx,ry,rz,c,p){const m=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),M(c));m.scale.set(rx,ry,rz);m.position.set(x,y,z);m.castShadow=true;p.add(m);return m}
+const skin=0xb77c50;
+function ell(x,y,z,rx,ry,rz,c,p){const m=new THREE.Mesh(new THREE.SphereGeometry(1,12,9),M(c));m.scale.set(rx,ry,rz);m.position.set(x,y,z);m.castShadow=true;p.add(m);return m}
 const P=new THREE.Group();scene.add(P);const body=new THREE.Group();P.add(body);
-const shirtM=M(st.shirt);const torso=ell(0,1.98,0,.43,.59,.25,st.shirt,body);torso.material=shirtM;
-ell(0,1.45,0,.34,.23,.24,0x344b65,body);C(.13,.15,.25,skin,0,2.57,0,10,body);
-const head=ell(0,2.87,0,.30,.39,.29,skin,body);ell(0,2.92,.29,.075,.105,.08,skin,body);
-for(const x of [-.12,.12]){ell(x,2.98,.252,.065,.035,.025,0xe9dfcc,body);ell(x,2.98,.275,.026,.028,.012,0x30251e,body);ell(x,3.045,.25,.075,.017,.022,0x38251a,body);ell(x*2.55,2.87,0,.06,.105,.07,skin,body)}
-ell(0,2.76,.266,.09,.018,.025,0x693b2d,body);ell(0,3.09,-.04,.31,.18,.28,0x29211b,body);
-C(.27,.34,.23,0xc5a36a,0,3.24,0,16,body);C(.52,.52,.045,0xd4b47a,0,3.13,0,20,body);C(.35,.35,.055,0x725036,0,3.17,0,16,body);
-function limb(x,c,y,arm=false){const l=new THREE.Group();l.position.set(x,y,0);body.add(l);if(arm){ell(0,-.12,0,.15,.23,.16,st.shirt,l);ell(0,-.40,0,.10,.24,.11,skin,l);ell(0,-.66,.02,.105,.14,.09,skin,l)}else{ell(0,-.31,0,.17,.36,.18,c,l);ell(0,-.83,0,.13,.27,.14,c,l);ell(0,-1.07,.10,.15,.10,.25,0x42362c,l)}return l}
-const legL=limb(-.19,0x344b65,1.15),legR=limb(.19,0x344b65,1.15),armL=limb(-.43,skin,2.32,true),armR=limb(.43,skin,2.32,true);
-const cage=new THREE.Group();cage.position.set(.62,1.55,.23);body.add(cage);const cageM=new THREE.MeshStandardMaterial({color:st.cage,wireframe:true});const cg=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,.7,10,1,true),cageM);cage.add(cg);C(0,.4,.3,st.cage,0,.5,0,10,cage);
+const shirtM=M(st.shirt);
+function taper(x,y,z,rt,rb,h,depth,mat,p){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,10),mat);m.scale.z=depth;m.position.set(x,y,z);m.castShadow=true;p.add(m);return m}
+taper(0,1.22,0,.225,.16,.42,.65,shirtM,body);
+ell(0,.96,0,.18,.13,.12,0x344b65,body);C(.062,.07,.11,skin,0,1.48,0,10,body);
+ell(0,1.63,0,.105,.139,.104,skin,body);ell(0,1.57,.025,.083,.079,.085,skin,body);
+ell(0,1.63,.102,.023,.038,.032,skin,body);
+for(const x of [-.042,.042]){ell(x,1.66,.093,.026,.012,.011,0xe9dfcc,body);ell(x,1.66,.104,.009,.009,.005,0x30251e,body);ell(x,1.685,.093,.028,.007,.008,0x38251a,body);ell(x*2.45,1.63,0,.018,.037,.024,skin,body)}
+ell(0,1.575,.102,.035,.007,.008,0x693b2d,body);ell(0,1.71,-.016,.108,.07,.106,0x29211b,body);
+C(.11,.13,.09,0xc5a36a,0,1.79,0,16,body);C(.21,.21,.018,0xd4b47a,0,1.745,0,20,body);
+function limb(x,c,y,arm=false){const l=new THREE.Group();l.position.set(x,y,0);body.add(l);if(arm){taper(0,-.075,0,.073,.064,.15,.94,shirtM,l);taper(0,-.22,0,.053,.038,.20,.9,M(skin),l);ell(0,-.36,.012,.042,.065,.028,skin,l);for(let i=0;i<4;i++)ell((i-1.5)*.017,-.402,.015,.009,.032,.012,skin,l);ell(.04,-.35,.025,.014,.03,.015,skin,l)}else{taper(0,-.20,0,.092,.069,.40,.9,M(c),l);taper(0,-.59,0,.067,.045,.38,.9,M(c),l);ell(0,-.80,.055,.067,.045,.125,0x42362c,l)}return l}
+const legL=limb(-.095,0x344b65,.845),legR=limb(.095,0x344b65,.845),armL=limb(-.225,skin,1.40,true),armR=limb(.225,skin,1.40,true);
+const cage=new THREE.Group();cage.position.set(.28,.75,.03);body.add(cage);const cageM=M(st.cage);
+function rail(w,h,d,x,y,z){const m=B(w,h,d,st.cage,x,y,z,cage);m.material=cageM;return m}
+rail(.45,.025,.25,0,-.175,0);rail(.45,.018,.25,0,.175,0);
+for(const x of [-.215,.215])for(const z of [-.12,.12])rail(.014,.35,.014,x,0,z);
+for(let i=0;i<=14;i++)for(const z of [-.12,.12])rail(.0035,.35,.0035,-.21+i*.03,0,z);
+for(let i=1;i<8;i++)for(const x of [-.215,.215])rail(.0035,.35,.0035,x,0,-.12+i*.03);
+const handle=new THREE.Mesh(new THREE.TorusGeometry(.065,.008,6,16,Math.PI),cageM);handle.position.y=.175;cage.add(handle);
+const perch=C(.008,.008,.39,0x76502d,0,-.07,0,8,cage);perch.rotation.z=Math.PI/2;
 const veh=new THREE.Group();P.add(veh);
 function wheel(x,z,r){const w=new THREE.Mesh(new THREE.TorusGeometry(r,.1,6,12),M(0x222222));w.rotation.y=Math.PI/2;w.position.set(0,r,z);veh.add(w);return w}
 let vm=0,whs=[];function setVeh(m){vm=m;veh.clear();whs=[];$('bVeh').textContent=['🚶','🚲','🏍️'][m];if(m){whs=[wheel(0,.9,m==1?.5:.6),wheel(0,-.9,m==1?.5:.6)];B(.2,.2,1.8,m==1?0xe53935:0x1565c0,0,.7,0,veh);if(m==2)B(.5,.5,.9,0x1565c0,0,.9,-.2,veh)}body.position.y=m?.5:0;cage.visible=true}
 function birdM(sp,s=1){const b=new THREE.Group(),o=SP[sp],colors=[[0xe3c443,0x66503c,0x382e28],[0x756d52,0x252a23,0x282923],[0x292a2b,0x9d4b2b,0x232326]][sp];const [belly,back,cap]=colors;ell(0,0,0,.24,.28,.39,belly,b);ell(0,.12,-.08,.23,.19,.32,back,b);ell(0,.26,.25,.19,.20,.20,cap,b);for(const side of [-1,1]){const wing=ell(side*.19,.02,-.10,.09,.19,.32,back,b);wing.rotation.x=-.18;ell(side*.155,.30,.34,.038,.038,.038,0x111111,b);ell(side*.18,.315,.35,.012,.012,.012,0xffffff,b);C(.018,.018,.18,0x75644c,side*.09,-.28,0,5,b)}const beak=new THREE.Mesh(new THREE.ConeGeometry(sp===0?.055:.085,sp===0?.25:.15,7),M(0x4d4035));beak.rotation.x=Math.PI/2;beak.position.set(0,.25,.49);b.add(beak);const tail=ell(0,-.03,-.49,.12,.045,.29,back,b);tail.rotation.x=-.25;if(sp===0){ell(0,.38,.25,.18,.055,.19,0xf1e8d3,b);ell(0,.13,.36,.15,.075,.12,0xf4eee0,b)}b.scale.setScalar(s);return b}
-let cb=null;function setCageBird(){if(cb)cage.remove(cb);cb=birdM(st.birds[st.act],.8);cb.position.y=-.2;cage.add(cb)}
+let cb=null;function setCageBird(){if(cb)cage.remove(cb);cb=birdM(st.birds[st.act],st.birds[st.act]===0?.14:.085);cb.position.y=-.025;cb.rotation.y=Math.PI/2;cage.add(cb)}
 setCageBird();
 // AVES LIVRES
-const fly=[];for(let i=0;i<10;i++){const b=birdM(i%3,1.2);scene.add(b);fly.push({b,cx:38+R()*50,cz:-40+R()*80,r:3+R()*5,s:.3+R()*.5,t:R()*9,y:4+R()*3})}
+const fly=[];for(let i=0;i<10;i++){const b=birdM(i%3,i%3===0?.14:.085);scene.add(b);fly.push({b,cx:38+R()*50,cz:-40+R()*80,r:3+R()*5,s:.3+R()*.5,t:R()*9,y:4+R()*3})}
 // SOM
 let ac;function chirp(f=1){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();for(let i=0;i<4;i++){const o=ac.createOscillator(),gn=ac.createGain(),t=ac.currentTime+i*.15;o.frequency.setValueAtTime(2000*f,t);o.frequency.exponentialRampToValueAtTime(3200*f,t+.1);gn.gain.setValueAtTime(.08,t);gn.gain.exponentialRampToValueAtTime(.001,t+.13);o.connect(gn).connect(ac.destination);o.start(t);o.stop(t+.14)}}catch(e){}}
 // UI
@@ -149,8 +159,8 @@ const mx=Math.cos(yaw)*ix+Math.sin(yaw)*iy,mz=-Math.sin(yaw)*ix+Math.cos(yaw)*iy
 if(l>.05){const spd=[6,10,16][vm];P.position.x=Math.max(-95,Math.min(95,P.position.x+mx/l*l*spd*dt));P.position.z=Math.max(-95,Math.min(95,P.position.z+mz/l*l*spd*dt));
 let ta=Math.atan2(mx,mz),da=ta-P.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));P.rotation.y+=da*Math.min(1,dt*10);ph+=dt*spd*1.6}
 const w=l>.05?Math.sin(ph):0;if(!vm){legL.rotation.x=w*.8;legR.rotation.x=-w*.8;armL.rotation.x=-w*.6;armR.rotation.x=0}else{legL.rotation.x=legR.rotation.x=-1.1;armL.rotation.x=armR.rotation.x=-1.2}
-whs.forEach(x=>x.rotation.x+=l*dt*8);cage.position.y=1.55+Math.sin(ph*2)*.03*(l>.05);
-const c=P.position,tx=c.x+Math.sin(yaw)*Math.cos(pit)*6.5,ty=c.y+Math.sin(pit)*6.5+1.6,tz=c.z+Math.cos(yaw)*Math.cos(pit)*6.5;cam.position.lerp(new V(tx,ty,tz),Math.min(1,dt*8));cam.lookAt(c.x,c.y+2,c.z);
+whs.forEach(x=>x.rotation.x+=l*dt*8);cage.position.y=.75+Math.sin(ph*2)*.03*(l>.05);
+const c=P.position,tx=c.x+Math.sin(yaw)*Math.cos(pit)*4.2,ty=c.y+Math.sin(pit)*4.2+1.05,tz=c.z+Math.cos(yaw)*Math.cos(pit)*4.2;cam.position.lerp(new V(tx,ty,tz),Math.min(1,dt*8));cam.lookAt(c.x,c.y+1.05,c.z);
 near=null;let lb='';if(mode=='play'){if(c.x>FOR||c.z>32){near='f';lb='🌳 Encontro com aves'}else if(dist(c,arena)<9){near='a';lb='⚔️ Duelo de canto'}else if(dist(c,SHOP)<7){near='s';lb='🛒 Loja'}else if(dist(c,HOME)<6){near='h';lb='🏠 Entrar em casa'}}
 act.style.display=near?'block':'none';act.textContent=lb}
 if(mode=='enc'){sT+=dt;let s=shots[si];if(sT>=s.d){si++;sT=0;if(si>=shots.length){finEnc();si=0}else{s=shots[si];s.f&&s.f();s.t&&msg(s.t)}}
